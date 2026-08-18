@@ -1,22 +1,18 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'authorization, content-type, x-client-info, apikey',
-}
+import { corsHeaders } from '../_shared/cors.ts';
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
-    return new Response(null, { headers: corsHeaders })
+    return new Response(null, { headers: corsHeaders(req) })
   }
 
   try {
     const authHeader = req.headers.get('Authorization')
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
       return new Response(JSON.stringify({ error: 'Missing token' }), {
-        status: 401, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+        status: 401, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
       })
     }
 
@@ -24,7 +20,7 @@ serve(async (req) => {
     const tokenParts = token.split('.')
     if (tokenParts.length !== 3) {
       return new Response(JSON.stringify({ error: 'Invalid token format' }), {
-        status: 401, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+        status: 401, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
       })
     }
     const base64 = tokenParts[1].replace(/-/g, '+').replace(/_/g, '/')
@@ -38,7 +34,7 @@ serve(async (req) => {
 
     if (!email) {
       return new Response(JSON.stringify({ error: 'Unauthorized: Invalid token' }), {
-        status: 403, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+        status: 403, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
       })
     }
 
@@ -52,7 +48,7 @@ serve(async (req) => {
 
     if (!adminUser) {
       return new Response(JSON.stringify({ error: 'Unauthorized: Admin access required' }), {
-        status: 403, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+        status: 403, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
       })
     }
 
@@ -67,20 +63,20 @@ serve(async (req) => {
 
     if (!file || !section) {
       return new Response(JSON.stringify({ error: 'Missing file or section' }), {
-        status: 400, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+        status: 400, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
       })
     }
 
     const ext = file.name.split('.').pop()?.toLowerCase() || ''
     if (!ALLOWED_EXTENSIONS.includes(ext)) {
       return new Response(JSON.stringify({ error: `Unsupported file format: .${ext}. Allowed: ${ALLOWED_EXTENSIONS.join(', ')}` }), {
-        status: 400, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+        status: 400, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
       })
     }
 
     if (file.size > MAX_SIZE) {
       return new Response(JSON.stringify({ error: `File size ${(file.size / (1024 * 1024)).toFixed(1)}MB exceeds 50MB limit` }), {
-        status: 400, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+        status: 400, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
       })
     }
 
@@ -105,11 +101,11 @@ serve(async (req) => {
     })
 
     return new Response(JSON.stringify(fileRecord), {
-      status: 200, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+      status: 200, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
     })
   } catch (err: any) {
     return new Response(JSON.stringify({ error: err.message }), {
-      status: 500, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+      status: 500, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
     })
   }
 })

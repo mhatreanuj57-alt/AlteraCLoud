@@ -1,22 +1,18 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'authorization, content-type, x-client-info, apikey',
-}
+import { corsHeaders } from '../_shared/cors.ts';
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
-    return new Response(null, { headers: corsHeaders })
+    return new Response(null, { headers: corsHeaders(req) })
   }
 
   try {
     const authHeader = req.headers.get('Authorization')
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
       return new Response(JSON.stringify({ error: 'Missing token' }), {
-        status: 401, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+        status: 401, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
       })
     }
 
@@ -24,7 +20,7 @@ serve(async (req) => {
     const tokenParts = token.split('.')
     if (tokenParts.length !== 3) {
       return new Response(JSON.stringify({ error: 'Invalid token format' }), {
-        status: 401, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+        status: 401, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
       })
     }
     const base64 = tokenParts[1].replace(/-/g, '+').replace(/_/g, '/')
@@ -38,7 +34,7 @@ serve(async (req) => {
 
     if (!email) {
       return new Response(JSON.stringify({ error: 'Unauthorized: Invalid token' }), {
-        status: 403, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+        status: 403, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
       })
     }
 
@@ -52,14 +48,14 @@ serve(async (req) => {
 
     if (!adminUser) {
       return new Response(JSON.stringify({ error: 'Unauthorized: Admin access required' }), {
-        status: 403, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+        status: 403, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
       })
     }
 
     const { fileId } = await req.json()
     if (!fileId) {
       return new Response(JSON.stringify({ error: 'Missing fileId' }), {
-        status: 400, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+        status: 400, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
       })
     }
 
@@ -68,7 +64,7 @@ serve(async (req) => {
 
     if (fetchError || !file) {
       return new Response(JSON.stringify({ error: 'File not found' }), {
-        status: 404, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+        status: 404, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
       })
     }
 
@@ -84,11 +80,11 @@ serve(async (req) => {
     })
 
     return new Response(JSON.stringify({ success: true }), {
-      status: 200, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+      status: 200, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
     })
   } catch (err: any) {
     return new Response(JSON.stringify({ error: err.message }), {
-      status: 500, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+      status: 500, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
     })
   }
 })

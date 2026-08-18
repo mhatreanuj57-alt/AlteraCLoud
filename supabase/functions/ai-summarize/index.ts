@@ -2,11 +2,7 @@ import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { resolvePDFJS } from 'https://esm.sh/pdfjs-serverless@0.4.2';
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'authorization, content-type, x-client-info, apikey',
-};
+import { corsHeaders } from '../_shared/cors.ts';
 
 class BadRequestError extends Error {
   status: number;
@@ -17,7 +13,7 @@ class BadRequestError extends Error {
 }
 
 serve(async (req) => {
-  if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
+  if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders(req) });
 
   try {
     const supabase = createClient(
@@ -93,13 +89,13 @@ serve(async (req) => {
     if (!summary) throw new Error('Zen returned empty response');
 
     return new Response(JSON.stringify({ summary, fileName: file.name }), {
-      status: 200, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+      status: 200, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
     });
   } catch (err: any) {
     const status = err.status || 500;
     return new Response(JSON.stringify({ error: err.message }), {
       status,
-      headers: { 'Content-Type': 'application/json', ...corsHeaders },
+      headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
     });
   }
 });

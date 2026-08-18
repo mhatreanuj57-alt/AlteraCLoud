@@ -4,13 +4,13 @@ export interface FileRecord {
   id: string;
   name: string;
   original_name: string;
-  storage_path: string;
+  storage_path?: string;
   section: SectionId;
   file_type: string;
   mime_type: string;
   size_bytes: number;
   is_deployed: boolean;
-  uploaded_by: string;
+  uploaded_by?: string;
   downloads: number;
   views: number;
   course: string | null;

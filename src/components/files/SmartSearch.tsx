@@ -38,7 +38,7 @@ export const SmartSearch: React.FC = () => {
     try {
       const { data } = await supabase
         .from('files')
-        .select('*')
+        .select('id, name, original_name, section, file_type, mime_type, size_bytes, is_deployed, course, downloads, views, created_at, updated_at')
         .eq('is_deployed', true)
         .ilike('name', `%${trimmed}%`)
         .order('created_at', { ascending: false })

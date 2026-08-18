@@ -91,7 +91,7 @@ export const AdminFileRow: React.FC<AdminFileRowProps> = ({ file, onActionComple
               <span className="text-xs font-mono text-neutral-700 font-bold uppercase flex items-center gap-1 mt-0.5 flex-wrap">
                 <span>{(file.file_type || 'bin').toUpperCase()}</span>
                 <span>•</span>
-                <span>By {file.uploaded_by.split('@')[0]}</span>
+                <span>By {file.uploaded_by ? file.uploaded_by.split('@')[0] : 'Unknown'}</span>
               </span>
             </div>
           </div>

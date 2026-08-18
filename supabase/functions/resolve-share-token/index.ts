@@ -1,15 +1,11 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'authorization, content-type, x-client-info, apikey',
-};
+import { corsHeaders } from '../_shared/cors.ts';
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
-    return new Response(null, { headers: corsHeaders });
+    return new Response(null, { headers: corsHeaders(req) });
   }
 
   try {
@@ -23,7 +19,7 @@ serve(async (req) => {
 
     if (!token) {
       return new Response(JSON.stringify({ error: 'Missing token' }), {
-        status: 400, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+        status: 400, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
       });
     }
 
@@ -32,13 +28,13 @@ serve(async (req) => {
 
     if (linkError || !link) {
       return new Response(JSON.stringify({ error: 'Invalid share link' }), {
-        status: 404, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+        status: 404, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
       });
     }
 
     if (new Date(link.expires_at) < new Date()) {
       return new Response(JSON.stringify({ error: 'Share link has expired' }), {
-        status: 410, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+        status: 410, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
       });
     }
 
@@ -48,7 +44,7 @@ serve(async (req) => {
 
     if (fileError || !file) {
       return new Response(JSON.stringify({ error: 'File not found' }), {
-        status: 404, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+        status: 404, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
       });
     }
 
@@ -57,7 +53,7 @@ serve(async (req) => {
 
     if (signError || !signedUrl) {
       return new Response(JSON.stringify({ error: 'Failed to generate download URL' }), {
-        status: 500, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+        status: 500, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
       });
     }
 
@@ -72,11 +68,11 @@ serve(async (req) => {
       },
       url: signedUrl.signedUrl,
     }), {
-      status: 200, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+      status: 200, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
     });
   } catch (err: any) {
     return new Response(JSON.stringify({ error: err.message }), {
-      status: 500, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+      status: 500, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
     });
   }
 });

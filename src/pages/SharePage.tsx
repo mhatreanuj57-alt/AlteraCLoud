@@ -23,7 +23,7 @@ export const SharePage: React.FC = () => {
       return;
     }
 
-    supabase.from('files').select('*').eq('id', fileId).single()
+    supabase.from('files').select('id, name, original_name, section, file_type, mime_type, size_bytes, is_deployed, course, downloads, views, created_at, updated_at').eq('id', fileId).single()
       .then(async ({ data, error: dbError }) => {
         if (dbError || !data) {
           setError('File not found');

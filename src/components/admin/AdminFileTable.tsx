@@ -24,7 +24,7 @@ export const AdminFileTable: React.FC<AdminFileTableProps> = ({ files, onActionC
   const filtered = files.filter(f => {
     const matchesSearch = localSearch.trim() === '' || 
       f.name.toLowerCase().includes(localSearch.toLowerCase()) || 
-      f.uploaded_by.toLowerCase().includes(localSearch.toLowerCase());
+      (f.uploaded_by || '').toLowerCase().includes(localSearch.toLowerCase());
     
     const matchesSection = sectionFilter === 'all' || f.section === sectionFilter;
     const matchesCourse = !courseFilter || f.course === courseFilter;
