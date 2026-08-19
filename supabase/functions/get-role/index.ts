@@ -1,0 +1,52 @@
+import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+import { corsHeaders } from '../_shared/cors.ts';
+import { verifyFirebaseToken } from '../_shared/auth.ts';
+
+serve(async (req) => {
+  if (req.method === 'OPTIONS') {
+    return new Response(null, { headers: corsHeaders(req) });
+  }
+
+  try {
+    const authHeader = req.headers.get('Authorization');
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      return new Response(JSON.stringify({ error: 'Missing token' }), {
+        status: 401,
+        headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
+      });
+    }
+
+    const user = await verifyFirebaseToken(authHeader.split(' ')[1]);
+    if (!user) {
+      return new Response(JSON.stringify({ error: 'Invalid token' }), {
+        status: 401,
+        headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
+      });
+    }
+
+    const supabase = createClient(
+      Deno.env.get('SUPABASE_URL') || '',
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || ''
+    );
+
+    const { data } = await supabase
+      .from('profiles')
+      .select('role')
+      .eq('email', user.email)
+      .maybeSingle();
+
+    const role = data?.role === 'admin' ? 'admin' : 'user';
+
+    return new Response(JSON.stringify({ role, email: user.email }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
+    });
+  } catch (err: any) {
+    return new Response(JSON.stringify({ error: err.message }), {
+      status: 500,
+      headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
+    });
+  }
+});

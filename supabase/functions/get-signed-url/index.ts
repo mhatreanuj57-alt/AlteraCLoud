@@ -2,6 +2,7 @@ import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
 import { corsHeaders } from '../_shared/cors.ts';
+import { verifyFirebaseToken } from '../_shared/auth.ts';
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -39,26 +40,13 @@ serve(async (req) => {
         })
       }
 
-      const token = authHeader.split(' ')[1]
-      const tokenParts = token.split('.')
-      if (tokenParts.length !== 3) {
-        return new Response(JSON.stringify({ error: 'Invalid token format' }), {
+      const user = await verifyFirebaseToken(authHeader.split(' ')[1])
+      if (!user) {
+        return new Response(JSON.stringify({ error: 'Invalid token' }), {
           status: 401, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
         })
       }
-
-      const payload = JSON.parse(
-        new TextDecoder().decode(
-          Uint8Array.from(atob(tokenParts[1].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))
-        )
-      )
-      const email = payload?.email?.toLowerCase()?.trim()
-
-      if (!email) {
-        return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-          status: 403, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
-        })
-      }
+      const email = user.email
 
       const { data: adminUser } = await supabaseAdmin
         .from('admin_users').select('id').eq('email', email).maybeSingle()

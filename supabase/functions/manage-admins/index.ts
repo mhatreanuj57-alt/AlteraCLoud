@@ -2,6 +2,7 @@ import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
 import { corsHeaders } from '../_shared/cors.ts';
+import { verifyFirebaseToken } from '../_shared/auth.ts';
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -16,27 +17,13 @@ serve(async (req) => {
       })
     }
 
-    const token = authHeader.split(' ')[1]
-    const tokenParts = token.split('.')
-    if (tokenParts.length !== 3) {
-      return new Response(JSON.stringify({ error: 'Invalid token format' }), {
+    const user = await verifyFirebaseToken(authHeader.split(' ')[1])
+    if (!user) {
+      return new Response(JSON.stringify({ error: 'Invalid token' }), {
         status: 401, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
       })
     }
-    const base64 = tokenParts[1].replace(/-/g, '+').replace(/_/g, '/')
-    const padded = base64 + '='.repeat((4 - base64.length % 4) % 4)
-    const payload = JSON.parse(
-      new TextDecoder().decode(
-        Uint8Array.from(atob(padded), c => c.charCodeAt(0))
-      )
-    )
-    const email = payload?.email?.toLowerCase()?.trim()
-
-    if (!email) {
-      return new Response(JSON.stringify({ error: 'Unauthorized: Invalid token' }), {
-        status: 403, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
-      })
-    }
+    const email = user.email
 
     const supabaseAdmin = createClient(
       Deno.env.get('SUPABASE_URL') || '',
@@ -83,6 +70,11 @@ serve(async (req) => {
         }
         throw error
       }
+      await supabaseAdmin
+        .from('profiles').upsert(
+          { email: targetEmail.toLowerCase().trim(), role: 'admin' },
+          { onConflict: 'email' }
+        )
       return new Response(JSON.stringify({ success: true }), {
         status: 200, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
       })
@@ -97,6 +89,11 @@ serve(async (req) => {
       const { error } = await supabaseAdmin
         .from('admin_users').delete().eq('email', targetEmail.toLowerCase().trim())
       if (error) throw error
+      await supabaseAdmin
+        .from('profiles').upsert(
+          { email: targetEmail.toLowerCase().trim(), role: 'user' },
+          { onConflict: 'email' }
+        )
       return new Response(JSON.stringify({ success: true }), {
         status: 200, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },
       })

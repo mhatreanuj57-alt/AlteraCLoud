@@ -53,7 +53,7 @@ INSERT INTO admin_users (email, display_name, added_by) VALUES
   ('anujmhatre125@gmail.com', 'Anuj Mhatre', 'system'),
   ('nehapatil0045@gmail.com', 'Neha Patil', 'system'),
   ('anujmhatre345@gmail.com', 'Anuj Mhatre', 'system'),
-  ('mhatre.anuj0855.csmu.ac.in', 'Anuj Mhatre (CSMU)', 'system')
+  ('mhatre.anuj0855@csmu.ac.in', 'Anuj Mhatre (CSMU)', 'system')
 ON CONFLICT (email) DO NOTHING;
 
 -- ============================================================
