@@ -1,0 +1,22 @@
+name: Supabase Keep-Alive
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase REST API
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            "https://rxuvbelspavlgtexznjq.supabase.co/rest/v1/files?select=id&limit=1" \
+            -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ4dXZiZWxzcGF2bGd0ZXh6bmpxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE1MTgwOTgsImV4cCI6MjA5NzA5NDA5OH0.WHScULUWyNoezdUsCix1jFi1YMQJMwrPFo3VA75z01s" \
+            -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ4dXZiZWxzcGF2bGd0ZXh6bmpxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE1MTgwOTgsImV4cCI6MjA5NzA5NDA5OH0.WHScULUWyNoezdUsCix1jFi1YMQJMwrPFo3VA75z01s")
+          echo "Supabase ping status: $STATUS"
+          if [ "$STATUS" != "200" ]; then
+            echo "Keep-alive failed - project may be paused!"
+            exit 1
+          fi
