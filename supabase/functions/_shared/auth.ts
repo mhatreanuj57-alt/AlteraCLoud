@@ -1,27 +1,29 @@
 // Shared Firebase ID token verification for edge functions.
-// Google's tokeninfo endpoint validates the JWT signature and expiry,
-// then we pin iss/aud so forged/unrelated tokens are rejected.
+// Firebase tokens are signed with Google's rotating public keys. Verify the
+// signature locally instead of using the generic OAuth tokeninfo endpoint.
+import { createRemoteJWKSet, jwtVerify } from 'https://deno.land/x/jose@v4.15.5/index.ts';
 
 const FIREBASE_PROJECT_ID = 'altera-cloud-notes';
+const FIREBASE_JWKS = createRemoteJWKSet(
+  new URL('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com')
+);
 
 export async function verifyFirebaseToken(
   token: string
 ): Promise<{ uid: string; email: string } | null> {
   try {
-    const res = await fetch(
-      `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(token)}`
-    );
-    if (!res.ok) return null;
-    const claims = await res.json();
-    if (claims.iss !== `https://securetoken.google.com/${FIREBASE_PROJECT_ID}`) return null;
-    // Firebase ID tokens are issued with the Firebase project ID as `aud`.
-    // The project number belongs to the Google OAuth client, and comparing
-    // against it rejects every legitimate Firebase session.
-    if (String(claims.aud) !== FIREBASE_PROJECT_ID) return null;
-    if (!claims.email || !claims.email_verified) return null;
+    const { payload } = await jwtVerify(token, FIREBASE_JWKS, {
+      algorithms: ['RS256'],
+      issuer: `https://securetoken.google.com/${FIREBASE_PROJECT_ID}`,
+      audience: FIREBASE_PROJECT_ID,
+    });
+
+    const email = typeof payload.email === 'string' ? payload.email : null;
+    if (!email || payload.email_verified !== true || !payload.sub) return null;
+
     return {
-      uid: String(claims.sub),
-      email: String(claims.email).toLowerCase().trim(),
+      uid: payload.sub,
+      email: email.toLowerCase().trim(),
     };
   } catch {
     return null;
