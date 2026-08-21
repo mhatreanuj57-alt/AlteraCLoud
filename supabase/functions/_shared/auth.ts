@@ -3,7 +3,6 @@
 // then we pin iss/aud so forged/unrelated tokens are rejected.
 
 const FIREBASE_PROJECT_ID = 'altera-cloud-notes';
-const FIREBASE_PROJECT_NUMBER = '521682610454';
 
 export async function verifyFirebaseToken(
   token: string
@@ -15,7 +14,10 @@ export async function verifyFirebaseToken(
     if (!res.ok) return null;
     const claims = await res.json();
     if (claims.iss !== `https://securetoken.google.com/${FIREBASE_PROJECT_ID}`) return null;
-    if (String(claims.aud) !== FIREBASE_PROJECT_NUMBER) return null;
+    // Firebase ID tokens are issued with the Firebase project ID as `aud`.
+    // The project number belongs to the Google OAuth client, and comparing
+    // against it rejects every legitimate Firebase session.
+    if (String(claims.aud) !== FIREBASE_PROJECT_ID) return null;
     if (!claims.email || !claims.email_verified) return null;
     return {
       uid: String(claims.sub),
