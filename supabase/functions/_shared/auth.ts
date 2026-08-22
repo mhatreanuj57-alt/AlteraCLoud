@@ -3,27 +3,34 @@
 // Firebase tokens are signed with Google's rotating public keys.
 // Supabase tokens are signed with the project's JWT secret.
 // @ts-ignore
+import { createRemoteJWKSet, jwtVerify } from 'https://deno.land/x/jose@v4.15.5/index.ts';
+// @ts-ignore
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
 const FIREBASE_PROJECT_ID = 'altera-cloud-notes';
-const FIREBASE_PROJECT_NUMBER = '521682610454';
+const FIREBASE_JWKS = createRemoteJWKSet(
+  new URL('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com')
+);
 
 export async function verifyFirebaseToken(
   token: string
 ): Promise<{ uid: string; email: string } | null> {
   try {
-    const res = await fetch(
-      `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(token)}`
-    );
-    if (!res.ok) return null;
-    const claims = await res.json();
-    if (claims.iss !== `https://securetoken.google.com/${FIREBASE_PROJECT_ID}`) return null;
-    if (String(claims.aud) !== FIREBASE_PROJECT_NUMBER) return null;
-    if (!claims.email || !claims.email_verified) return null;
+    const { payload } = await jwtVerify(token, FIREBASE_JWKS, {
+      algorithms: ['RS256'],
+      issuer: `https://securetoken.google.com/${FIREBASE_PROJECT_ID}`,
+      audience: FIREBASE_PROJECT_ID,
+    });
+
+    const email = typeof payload.email === 'string' ? payload.email : null;
+    if (!email || payload.email_verified !== true || !payload.sub) return null;
+
     return {
-      uid: String(claims.sub),
-      email: String(claims.email).toLowerCase().trim(),
+      uid: payload.sub,
+      email: email.toLowerCase().trim(),
     };
-  } catch {
+  } catch (err) {
+    console.error('Firebase token verification error:', err);
     return null;
   }
 }
