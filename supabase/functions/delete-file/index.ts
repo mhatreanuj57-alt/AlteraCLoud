@@ -2,7 +2,7 @@ import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
 import { corsHeaders } from '../_shared/cors.ts';
-import { verifyFirebaseToken } from '../_shared/auth.ts';
+import { verifyToken } from '../_shared/auth.ts';
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -17,7 +17,7 @@ serve(async (req) => {
       })
     }
 
-    const user = await verifyFirebaseToken(authHeader.split(' ')[1])
+    const user = await verifyToken(authHeader.split(' ')[1])
     if (!user) {
       return new Response(JSON.stringify({ error: 'Invalid token' }), {
         status: 401, headers: { 'Content-Type': 'application/json', ...corsHeaders(req) },

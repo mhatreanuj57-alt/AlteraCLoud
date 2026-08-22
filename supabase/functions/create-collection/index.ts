@@ -1,6 +1,6 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
-import { verifyFirebaseToken } from '../_shared/auth.ts';
+import { verifyToken } from '../_shared/auth.ts';
 
 serve(async (req) => {
   try {
@@ -8,7 +8,7 @@ serve(async (req) => {
     if (!authHeader) return new Response(JSON.stringify({ error: 'Missing Authorization header' }), { status: 401, headers: { 'Content-Type': 'application/json' } });
 
     const token = authHeader.replace('Bearer ', '');
-    const user = await verifyFirebaseToken(token);
+    const user = await verifyToken(token);
     const uid = user?.uid;
     if (!uid) return new Response(JSON.stringify({ error: 'Invalid token' }), { status: 401, headers: { 'Content-Type': 'application/json' } });
 
