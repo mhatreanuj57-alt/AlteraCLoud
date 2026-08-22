@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+// @ts-ignore
 import { onAuthStateChanged, signInWithPopup, signOut, User } from 'firebase/auth';
 import { auth, googleProvider } from '../config/firebase';
 import { supabase } from '../config/supabase';
@@ -73,7 +74,7 @@ function initFirebaseAuth() {
   if (firebaseInitialized) return;
   firebaseInitialized = true;
 
-  onAuthStateChanged(auth, (firebaseUser) => {
+  onAuthStateChanged(auth, (firebaseUser: User | null) => {
     // Skip if Supabase auth is active — don't let Firebase override it
     if (state.authProvider === 'supabase' && state.user) return;
 
