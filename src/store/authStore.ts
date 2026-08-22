@@ -161,6 +161,9 @@ export const authStore = {
         data: {
           display_name: displayName || email.split('@')[0],
         },
+        // Always return users to the deployed site after email confirmation.
+        // This also avoids falling back to Supabase's localhost Site URL.
+        emailRedirectTo: `${window.location.origin}/`,
       },
     });
     if (error) throw new Error(error.message);
