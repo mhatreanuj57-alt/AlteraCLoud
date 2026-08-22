@@ -105,7 +105,7 @@ function initSupabaseAuth() {
     // Skip if Firebase auth is active — don't let Supabase override it
     if (state.authProvider === 'firebase' && state.user) return;
 
-    if (event === 'SIGNED_IN' && session?.user) {
+    if ((event === 'INITIAL_SESSION' || event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') && session?.user) {
       const sbUser = session.user;
       const email = sbUser.email || '';
       const displayName = sbUser.user_metadata?.display_name || sbUser.user_metadata?.full_name || email.split('@')[0] || 'User';

@@ -4,6 +4,7 @@ import { ShieldAlert, LogIn, Mail } from 'lucide-react';
 
 export const LoginCard: React.FC = () => {
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
   const [isEmailMode, setIsEmailMode] = useState(false);
   const [isSignUp, setIsSignUp] = useState(false);
   
@@ -15,6 +16,7 @@ export const LoginCard: React.FC = () => {
   const handleGoogleLogin = async () => {
     try {
       setError('');
+      setNotice('');
       setLoading(true);
       await authStore.login();
     } catch (err: any) {
@@ -34,7 +36,11 @@ export const LoginCard: React.FC = () => {
       setError('');
       setLoading(true);
       if (isSignUp) {
-        await authStore.signUpWithEmail(email, password, displayName);
+        const result = await authStore.signUpWithEmail(email, password, displayName);
+        if (!result.session) {
+          setNotice('Account created. Check your email to confirm your account, then sign in.');
+          setLoading(false);
+        }
       } else {
         await authStore.loginWithEmail(email, password);
       }
@@ -178,6 +184,12 @@ export const LoginCard: React.FC = () => {
           <div className="text-[#FF3B30] text-xs font-mono flex items-center justify-center gap-1.5 mt-4 font-bold border-2 border-[#FF3B30] p-3 bg-white">
             <ShieldAlert className="w-3.5 h-3.5" />
             {error}
+          </div>
+        )}
+
+        {notice && (
+          <div className="text-green-700 text-xs font-mono flex items-center justify-center gap-1.5 mt-4 font-bold border-2 border-green-700 p-3 bg-white">
+            {notice}
           </div>
         )}
 
