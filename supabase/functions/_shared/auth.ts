@@ -2,6 +2,7 @@
 // Supports both Firebase (Google Sign-In) and Supabase (Email/Password) JWT tokens.
 // Firebase tokens are signed with Google's rotating public keys.
 // Supabase tokens are signed with the project's JWT secret.
+// @ts-ignore
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const FIREBASE_PROJECT_ID = 'altera-cloud-notes';
 const FIREBASE_PROJECT_NUMBER = '521682610454';
@@ -32,7 +33,9 @@ export async function verifySupabaseToken(
 ): Promise<{ uid: string; email: string } | null> {
   try {
     const supabase = createClient(
+      // @ts-ignore
       Deno.env.get('SUPABASE_URL') || '',
+      // @ts-ignore
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || ''
     );
 
