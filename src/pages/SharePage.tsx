@@ -23,18 +23,31 @@ export const SharePage: React.FC = () => {
       return;
     }
 
-    supabase.from('files').select('id, name, original_name, section, file_type, mime_type, size_bytes, is_deployed, course, downloads, views, created_at, updated_at').eq('id', fileId).single()
-      .then(async ({ data, error: dbError }) => {
+    const fetchFile = async () => {
+      try {
+        const { data, error: dbError } = await supabase
+          .from('files')
+          .select('id, name, original_name, section, file_type, mime_type, size_bytes, is_deployed, course, downloads, views, created_at, updated_at')
+          .eq('id', fileId)
+          .single();
+          
         if (dbError || !data) {
           setError('File not found');
+          setLoading(false);
           return;
         }
+        
         setFile(data);
         const res = await callEdgeFunction<{ url: string }>('get-signed-url', { fileId: data.id }, false);
         setUrl(res.url);
-      })
-      .catch(() => setError('Failed to load file'))
-      .finally(() => setLoading(false));
+      } catch {
+        setError('Failed to load file');
+      } finally {
+        setLoading(false);
+      }
+    };
+    
+    fetchFile();
   }, []);
 
   const handleDownload = () => {

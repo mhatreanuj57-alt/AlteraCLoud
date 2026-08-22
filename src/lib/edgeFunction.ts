@@ -13,7 +13,7 @@ export async function callEdgeFunction<T = any>(
     'apikey': SUPABASE_ANON_KEY,
   };
 
-  const token = await authStore.getFirebaseIdToken();
+  const token = await authStore.getAuthToken();
   if (requireAuth && !token) throw new Error('Not authenticated');
   if (token) headers['Authorization'] = `Bearer ${token}`;
 
