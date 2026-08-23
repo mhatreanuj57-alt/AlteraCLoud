@@ -15,3 +15,10 @@ coverage/
 .temp/
 
 .vercel
+
+# Junk / local artifacts
+strix_runs/
+*pentest*.md
+google-services*.json
+error*.txt
+eroor*.txt
