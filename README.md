@@ -9,6 +9,7 @@
 ![Supabase](https://img.shields.io/badge/Supabase-Database-3FCF8E?logo=supabase&logoColor=white)
 ![Electron](https://img.shields.io/badge/Electron-Desktop-47848F?logo=electron&logoColor=white)
 ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)
+[![Stars](https://img.shields.io/github/stars/a18-n03/AlteraCLoud?style=flat&color=FFD700)](https://github.com/a18-n03/AlteraCLoud/stargazers)
 
 </div>
 
