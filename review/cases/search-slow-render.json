@@ -1,0 +1,8 @@
+{
+  "topic": "Search",
+  "setup": "Local storage emulator with two harmless text documents and mock accounts",
+  "exercise": "Filter notes.txt and budget.txt by budget",
+  "expect": "Only budget.txt matches",
+  "variant": "Slow render",
+  "verify": "Throttle CPU before starting. Verify that the initial interaction is handled once and the final result replaces any loading state."
+}
