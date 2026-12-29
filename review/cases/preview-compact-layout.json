@@ -1,0 +1,8 @@
+{
+  "topic": "Preview",
+  "setup": "Local storage emulator with two harmless text documents and mock accounts",
+  "exercise": "Open notes.txt and read its first line",
+  "expect": "The line matches the uploaded content",
+  "variant": "Compact layout",
+  "verify": "At 360 CSS pixels, check that every required action remains reachable without overlapping labels."
+}
