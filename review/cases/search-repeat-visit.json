@@ -1,0 +1,8 @@
+{
+  "topic": "Search",
+  "setup": "Local storage emulator with two harmless text documents and mock accounts",
+  "exercise": "Filter notes.txt and budget.txt by budget",
+  "expect": "Only budget.txt matches",
+  "variant": "Repeat visit",
+  "verify": "Leave the view and return twice. Check for duplicate items, stale selections and doubled event handlers."
+}
