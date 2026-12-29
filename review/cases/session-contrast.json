@@ -1,0 +1,8 @@
+{
+  "topic": "Session",
+  "setup": "Local storage emulator with two harmless text documents and mock accounts",
+  "exercise": "Sign out of the mock account",
+  "expect": "Private listings disappear",
+  "variant": "Contrast",
+  "verify": "Inspect the result in grayscale. Make sure status is identifiable without relying on color alone."
+}
