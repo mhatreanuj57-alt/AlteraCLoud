@@ -1,0 +1,8 @@
+{
+  "topic": "Summaries",
+  "setup": "Local storage emulator with two harmless text documents and mock accounts",
+  "exercise": "Use a stub returning a one-line summary",
+  "expect": "The summary appears beside the correct document",
+  "variant": "Compact layout",
+  "verify": "At 360 CSS pixels, check that every required action remains reachable without overlapping labels."
+}
