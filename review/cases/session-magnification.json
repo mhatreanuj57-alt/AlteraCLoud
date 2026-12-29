@@ -1,0 +1,8 @@
+{
+  "topic": "Session",
+  "setup": "Local storage emulator with two harmless text documents and mock accounts",
+  "exercise": "Sign out of the mock account",
+  "expect": "Private listings disappear",
+  "variant": "Magnification",
+  "verify": "At 200% zoom, check that the result and its identifying label remain readable together."
+}
