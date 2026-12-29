@@ -1,0 +1,8 @@
+{
+  "topic": "Files",
+  "setup": "Local storage emulator with two harmless text documents and mock accounts",
+  "exercise": "Upload notes.txt containing the word dune",
+  "expect": "The listing identifies notes.txt with the matching size",
+  "variant": "Repeat visit",
+  "verify": "Leave the view and return twice. Check for duplicate items, stale selections and doubled event handlers."
+}
