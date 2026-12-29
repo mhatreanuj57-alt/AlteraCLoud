@@ -1,0 +1,8 @@
+{
+  "topic": "Summaries",
+  "setup": "Local storage emulator with two harmless text documents and mock accounts",
+  "exercise": "Use a stub returning a one-line summary",
+  "expect": "The summary appears beside the correct document",
+  "variant": "Interrupted flow",
+  "verify": "Switch to another view midway and return. Confirm that partial work is never presented as complete."
+}
