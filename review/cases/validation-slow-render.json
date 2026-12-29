@@ -1,0 +1,8 @@
+{
+  "topic": "Validation",
+  "setup": "Local storage emulator with two harmless text documents and mock accounts",
+  "exercise": "Select a fixture outside the documented upload limits",
+  "expect": "The rejected file does not appear as stored",
+  "variant": "Slow render",
+  "verify": "Throttle CPU before starting. Verify that the initial interaction is handled once and the final result replaces any loading state."
+}
