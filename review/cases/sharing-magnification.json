@@ -1,0 +1,8 @@
+{
+  "topic": "Sharing",
+  "setup": "Local storage emulator with two harmless text documents and mock accounts",
+  "exercise": "Preview sharing settings without publishing",
+  "expect": "The intended file and sharing state are clear",
+  "variant": "Magnification",
+  "verify": "At 200% zoom, check that the result and its identifying label remain readable together."
+}
