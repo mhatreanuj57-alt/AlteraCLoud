@@ -1,0 +1,8 @@
+{
+  "topic": "Preview",
+  "setup": "Local storage emulator with two harmless text documents and mock accounts",
+  "exercise": "Open notes.txt and read its first line",
+  "expect": "The line matches the uploaded content",
+  "variant": "Slow render",
+  "verify": "Throttle CPU before starting. Verify that the initial interaction is handled once and the final result replaces any loading state."
+}
