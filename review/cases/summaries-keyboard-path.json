@@ -1,0 +1,8 @@
+{
+  "topic": "Summaries",
+  "setup": "Local storage emulator with two harmless text documents and mock accounts",
+  "exercise": "Use a stub returning a one-line summary",
+  "expect": "The summary appears beside the correct document",
+  "variant": "Keyboard path",
+  "verify": "Use only Tab, Shift+Tab and activation keys. Verify visible focus and a route back to the starting control."
+}
