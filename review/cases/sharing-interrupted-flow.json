@@ -1,0 +1,8 @@
+{
+  "topic": "Sharing",
+  "setup": "Local storage emulator with two harmless text documents and mock accounts",
+  "exercise": "Preview sharing settings without publishing",
+  "expect": "The intended file and sharing state are clear",
+  "variant": "Interrupted flow",
+  "verify": "Switch to another view midway and return. Confirm that partial work is never presented as complete."
+}
