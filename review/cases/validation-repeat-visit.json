@@ -1,0 +1,8 @@
+{
+  "topic": "Validation",
+  "setup": "Local storage emulator with two harmless text documents and mock accounts",
+  "exercise": "Select a fixture outside the documented upload limits",
+  "expect": "The rejected file does not appear as stored",
+  "variant": "Repeat visit",
+  "verify": "Leave the view and return twice. Check for duplicate items, stale selections and doubled event handlers."
+}
