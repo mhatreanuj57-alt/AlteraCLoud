@@ -1,0 +1,8 @@
+{
+  "topic": "Validation",
+  "setup": "Local storage emulator with two harmless text documents and mock accounts",
+  "exercise": "Select a fixture outside the documented upload limits",
+  "expect": "The rejected file does not appear as stored",
+  "variant": "Magnification",
+  "verify": "At 200% zoom, check that the result and its identifying label remain readable together."
+}
