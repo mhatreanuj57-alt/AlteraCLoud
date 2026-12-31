@@ -11,3 +11,9 @@ Match the final modal heading against the body text after both requests settle.
 In an authorized test workspace leave a preview idle until its signed URL expires, then reopen it.
 
 Check the new preview loads or offers a clear retry. Keep signed URLs out of bug reports.
+
+## Inspect batch archive contents
+
+Select two synthetic files and download the ZIP locally.
+
+Compare extracted names and contents with the selected pair. An unselected third file should be absent.
