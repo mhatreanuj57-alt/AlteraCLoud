@@ -5,3 +5,9 @@
 Open two similarly named text files in rapid succession.
 
 Match the final modal heading against the body text after both requests settle.
+
+## Test a signed preview refresh
+
+In an authorized test workspace leave a preview idle until its signed URL expires, then reopen it.
+
+Check the new preview loads or offers a clear retry. Keep signed URLs out of bug reports.
