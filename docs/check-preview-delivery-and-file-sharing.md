@@ -23,3 +23,9 @@ Compare extracted names and contents with the selected pair. An unselected third
 On a local test instance open a share link for a dummy file in a clean browser profile.
 
 Verify the page identifies only the intended file. Never use a personal document for this check.
+
+## Review a summary against source text
+
+Use a synthetic note containing one date and two names in an approved test environment.
+
+Compare the summary with those facts and record any invented deadlines separately from omissions.
