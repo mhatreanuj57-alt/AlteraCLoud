@@ -11,3 +11,9 @@ Compare the displayed names and sizes before using them in search and download c
 Add one test file to a new collection while leaving the other outside it.
 
 Open the collection and compare its contents with the full file list.
+
+## Separate file and collection search
+
+Give a collection a unique word that does not occur in any filename. Search for that word.
+
+Check whether the matching collection is identifiable separately from file results.
