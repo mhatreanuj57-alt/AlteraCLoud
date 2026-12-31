@@ -23,3 +23,9 @@ Check whether the matching collection is identifiable separately from file resul
 Preview the two fixtures in reverse upload order and inspect recently viewed items.
 
 Compare the first item with the most recently opened file, not its upload date.
+
+## Undo a test deletion
+
+Soft-delete one synthetic file and immediately use the undo toast.
+
+Reopen the item and compare its content and collection membership with the original.
