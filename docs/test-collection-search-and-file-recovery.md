@@ -17,3 +17,9 @@ Open the collection and compare its contents with the full file list.
 Give a collection a unique word that does not occur in any filename. Search for that word.
 
 Check whether the matching collection is identifiable separately from file results.
+
+## Verify recent history
+
+Preview the two fixtures in reverse upload order and inspect recently viewed items.
+
+Compare the first item with the most recently opened file, not its upload date.
