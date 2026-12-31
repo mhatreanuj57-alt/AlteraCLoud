@@ -17,3 +17,9 @@ Check the new preview loads or offers a clear retry. Keep signed URLs out of bug
 Select two synthetic files and download the ZIP locally.
 
 Compare extracted names and contents with the selected pair. An unselected third file should be absent.
+
+## Check a public share landing page
+
+On a local test instance open a share link for a dummy file in a clean browser profile.
+
+Verify the page identifies only the intended file. Never use a personal document for this check.
